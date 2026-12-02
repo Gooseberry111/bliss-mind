@@ -108,11 +108,6 @@ var DEFAULT_SETTINGS = [
     "Address patients see when they reply to a confirmation.",
   ],
   [
-    "Meet Link",
-    "",
-    "Optional. A video room link included in confirmations. Leave blank and the email says the link will be sent before the appointment.",
-  ],
-  [
     "Days Ahead",
     "60",
     "How far into the future people may book.",
@@ -298,11 +293,6 @@ function checkSetup() {
     var settings = readSettings();
     if (!settings["Doctor Email"]) {
       problems.push("Settings: Doctor Email is empty.");
-    }
-    if (!settings["Meet Link"]) {
-      notes.push(
-        "Settings: Meet Link is empty — confirmation emails will say the link is sent separately.",
-      );
     }
 
     var open = readAvailability().filter(function (d) {
@@ -1051,14 +1041,15 @@ function emailShell_(innerHtml) {
 }
 
 function sendPatientEmail_(b, settings) {
-  var meetLink = settings["Meet Link"];
   var practice = settings["Practice Name"] || "Bliss Mind";
   var doctor = settings["Doctor Name"] || "your provider";
 
-  var joinBlock = meetLink
-    ? '<p><strong>Join here at your appointment time:</strong><br>' +
-      '<a href="' + meetLink + '">' + meetLink + "</a></p>"
-    : "<p>Your video link will be sent to this address before your appointment.</p>";
+  // The consultation is a voice call. Strip anything that is not part of a
+  // phone number, since this value comes from the public form.
+  var callBlock =
+    "<p><strong>This is a voice call.</strong> We will call you at " +
+    String(b.phone).replace(/[^\d+(). -]/g, "") +
+    " at your appointment time.</p>";
 
   var cancelUrl =
     ScriptApp.getService().getUrl() +
@@ -1071,7 +1062,7 @@ function sendPatientEmail_(b, settings) {
     '<h1 style="font-size:24px;margin:0 0 6px">Your consultation is booked</h1>' +
       '<p style="margin:0 0 20px;color:#4a5f52">' +
       practice +
-      " — free 15-minute consultation</p>" +
+      " — free 15-minute voice call</p>" +
       '<div style="background:#f3f6f1;border-radius:12px;padding:16px;margin-bottom:18px">' +
       "<p style=\"margin:0\"><strong>" +
       prettyDate_(b.date) +
@@ -1085,7 +1076,7 @@ function sendPatientEmail_(b, settings) {
       ", your consultation with " +
       doctor +
       " is confirmed.</p>" +
-      joinBlock +
+      callBlock +
       "<p><strong>Please note:</strong> you will need to be physically located in Kansas at the time of the call. This consultation is not a clinical evaluation or treatment.</p>" +
       '<p style="font-size:13px;color:#4a5f52">Need to cancel? <a href="' +
       cancelUrl +

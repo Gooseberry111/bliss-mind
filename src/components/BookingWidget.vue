@@ -22,6 +22,9 @@
       <PillLink :href="`mailto:${contact.email}`" variant="outline">
         {{ contact.email }}
       </PillLink>
+      <PillLink v-if="contact.phone" :href="phoneHref" variant="outline">
+        {{ contact.phone }}
+      </PillLink>
     </div>
   </div>
 
@@ -37,8 +40,10 @@
     </span>
     <h3 class="font-display text-3xl font-medium text-ink">You're booked</h3>
     <p class="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-ink-soft">
-      We've sent a confirmation to <strong>{{ form.email }}</strong> with your
-      video link and everything you need.
+      We've sent a confirmation to <strong>{{ form.email }}</strong
+      >. This is a voice call: we'll call you at
+      <strong>{{ form.phone }}</strong
+      >.
     </p>
     <div
       class="mx-auto mt-6 max-w-xs rounded-2xl bg-sage-50 px-5 py-4 text-sm text-ink"
@@ -97,6 +102,10 @@
       <a :href="`mailto:${contact.email}`" class="underline">{{
         contact.email
       }}</a>
+      <template v-if="contact.phone">
+        or call
+        <a :href="phoneHref" class="underline">{{ contact.phone }}</a>
+      </template>
       and we'll book you in.
     </div>
 
@@ -361,7 +370,7 @@
 import { computed, nextTick, onMounted, ref } from "vue";
 import AppIcon from "./AppIcon.vue";
 import PillLink from "./PillLink.vue";
-import { api, booking, contact } from "../data/site.js";
+import { api, booking, contact, phoneHref } from "../data/site.js";
 
 const labelClass = "mb-1.5 block text-sm font-medium text-ink";
 const fieldClass =
@@ -379,7 +388,7 @@ const checks = [
   {
     key: "consent",
     label:
-      "I understand this is a free 15-minute consultation, not a clinical evaluation or treatment, and is not for emergencies.",
+      "I understand this is a free 15-minute voice call, not a clinical evaluation or treatment, and is not for emergencies.",
   },
 ];
 

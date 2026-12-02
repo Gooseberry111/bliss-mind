@@ -79,7 +79,7 @@ import PageHeader from "../components/PageHeader.vue";
 import { contact, practice, site } from "../data/site.js";
 
 // Bump this whenever the policy changes materially.
-const updated = "September 2026";
+const updated = "December 2026";
 
 const sections = [
   {
@@ -107,8 +107,8 @@ const sections = [
       "Running a website means a small number of companies handle your message on its way to us:",
     ],
     list: [
-      "Our website host, which receives the form submission and passes it on.",
-      "Google, which provides the email account the message is delivered to.",
+      "Our website host, which serves these pages to you.",
+      "Google, which receives the form, stores it in our private spreadsheet, and delivers it to our email account.",
     ],
   },
   {
@@ -138,7 +138,7 @@ const sections = [
   {
     heading: "Contact",
     body: [
-      `Questions about anything here can go to ${contact.email}, and we will answer.`,
+      `Questions about anything here can go to ${contact.email}${contact.phone ? ` or ${contact.phone}` : ""}, and we will answer.`,
       `${site.name} is a fully virtual practice. ${practice.locationNote}`,
     ],
   },

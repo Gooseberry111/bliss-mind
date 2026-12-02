@@ -34,16 +34,20 @@ export const practice = {
   // No physical address yet; the practice is fully virtual.
   hasOfficeAddress: false,
   locationNote:
-    "Bliss Mind is a fully virtual practice. Appointments are held by secure video, and you will need to be physically located in Kansas at the time of your appointment.",
+    "Bliss Mind is a fully virtual practice. The free consultation is a voice call, full sessions are held by secure video, and you will need to be physically located in Kansas at the time of your appointment.",
 };
 
 export const contact = {
   email: "blissmindss@gmail.com",
-  // No dedicated practice line yet. Leaving this empty hides every phone
-  // link on the site rather than showing a number nobody answers.
-  phone: "",
+  // Leaving this empty hides every phone link on the site.
+  phone: "+1 (785) 701-8333",
   hours: "Monday to Friday, by appointment",
 };
+
+// Dialable form of the number above, e.g. "tel:+17857018333".
+export const phoneHref = contact.phone
+  ? `tel:${contact.phone.replace(/[^\d+]/g, "")}`
+  : "";
 
 export const socials = [
   {
@@ -66,12 +70,12 @@ export const socials = [
 // Until `url` is set, the callback form and the booking widget both show a
 // "reach us by email" fallback rather than silently failing.
 export const api = {
-  url: "", // TODO: paste the Apps Script /exec URL after deploying
+  url: "https://script.google.com/macros/s/AKfycbw0FrUqNM4lkJQ2N9Ou3SZV-MxcvKTGEGo-Wb9uLf4TY4qKPtCyTFdS0yYnLGSUPb1R/exec",
 };
 
 export const booking = {
-  // Flip to true once the spreadsheet tabs and availability are configured.
-  // The form works without this; booking does not.
+  // Off by choice: people call or request a callback, and Dr. Ukata sets
+  // session dates on the free call. Flip to true to show the online calendar.
   enabled: false,
   daysVisible: 28,
   timezoneLabel: "Central Time (CT)",
@@ -94,9 +98,9 @@ export const consult = {
   headline: "Your first appointment is free.",
   duration: "15 minutes",
   summary:
-    "A short, no-pressure conversation to talk through what’s going on, answer your questions, and decide together whether Bliss Mind is the right fit. If it is, we’ll agree how often to meet. There’s no cost and no obligation.",
+    "A short, no-pressure conversation to get to know you, answer your questions, and decide together whether Bliss Mind is the right fit. If it is, we’ll set a date for your first session. There’s no cost and no obligation.",
   points: [
-    "We meet by secure video. Your link is sent by email beforehand.",
+    "It’s a voice call, not video. We’ll call you at the number you give us.",
     "You’ll need to be physically located in Kansas at the time of the call.",
     "Please don’t include medical details when you get in touch. We’ll cover all of that in the conversation, privately.",
     "This consultation is not a clinical evaluation or treatment.",
@@ -177,15 +181,15 @@ export const careApproach = [
 export const steps = [
   {
     title: "Book your free consult",
-    desc: "Pick a 15-minute slot online. No cost, no commitment.",
+    desc: "Arrange a 15-minute voice call. No cost, no commitment.",
   },
   {
     title: "Talk it through",
-    desc: "We discuss what you are dealing with and whether this is the right fit.",
+    desc: "We get to know you, hear what you are dealing with, and see whether this is the right fit.",
   },
   {
-    title: "Agree a plan",
-    desc: "If we go ahead, we set your schedule and build a plan around you.",
+    title: "Set a date",
+    desc: "If we go ahead, we choose a date for your first full session and build a plan around you.",
   },
   {
     title: "Get ongoing care",
@@ -201,30 +205,43 @@ export const pricing = {
     {
       name: "Initial Consultation",
       price: "Free",
-      unit: "15 minutes",
+      unit: "15-minute voice call",
       highlight: true,
-      desc: "A short, no-cost conversation to understand what you are dealing with and agree how and when we would meet.",
+      desc: "A short, no-cost conversation to get to know you and, if it feels right, set a date for your first session.",
       includes: [
         "No cost and no obligation",
-        "Understand your concerns",
+        "Get to know each other",
         "Decide if we are the right fit",
-        "Agree your appointment schedule",
+        "Set a date for your first session",
       ],
       cta: "Book your free consult",
     },
     {
-      name: "Ongoing Sessions",
-      price: "$200",
-      unit: "per hour",
+      name: "First Session",
+      price: "$250",
+      unit: "new clients",
       highlight: false,
-      desc: "Evaluation, treatment and medication management sessions, scheduled at the frequency that suits your care plan.",
+      desc: "Your first full session, on the date we choose together after your free consultation.",
       includes: [
         "Full psychiatric evaluation",
-        "Medication management where appropriate",
+        "Time to go through your history and goals",
+        "A care plan built around you",
+        "Secure video appointment",
+      ],
+      cta: "Start with a free consult",
+    },
+    {
+      name: "Returning Clients",
+      price: "$200",
+      unit: "per session",
+      highlight: false,
+      desc: "Every session after your first, scheduled at the frequency that suits your care plan.",
+      includes: [
         "Ongoing follow-up and adjustments",
+        "Medication management where appropriate",
         "Secure video appointments",
       ],
-      cta: "Get started",
+      cta: "Get in touch",
       // TODO: confirm wording if longer or more complex sessions are billed higher.
       footnote:
         "Longer or more complex sessions may be quoted above this rate.",
@@ -235,15 +252,15 @@ export const pricing = {
 export const faqs = [
   {
     q: "Where do you practice?",
-    a: "Bliss Mind is a fully virtual practice based in Kansas. Appointments are held by secure video, and you will need to be physically located in Kansas at the time of your appointment.",
+    a: "Bliss Mind is a fully virtual practice based in Kansas. The free consultation is a voice call, full sessions are held by secure video, and you will need to be physically located in Kansas at the time of your appointment.",
   },
   {
     q: "What happens in the first appointment?",
-    a: "Your first appointment is a free 15-minute consultation. It is a short conversation to understand what you are dealing with, answer your questions, and agree whether and how often we would meet going forward.",
+    a: "Your first appointment is a free 15-minute consultation by voice call. It is a short conversation to get to know you, answer your questions, and see whether we are the right fit. If we are, we set a date for your first full session.",
   },
   {
     q: "Do you take insurance?",
-    a: "Bliss Mind is currently a self-pay practice. Sessions are $200 per hour, and the initial 15-minute consultation is free. If you are self-paying you are entitled to a Good Faith Estimate of your costs before you begin. Just ask.",
+    a: "Bliss Mind is currently a self-pay practice. The initial 15-minute consultation is free, your first session is $250, and each session after that is $200. If you are self-paying you are entitled to a Good Faith Estimate of your costs before you begin. Just ask.",
   },
   {
     q: "What do you treat?",

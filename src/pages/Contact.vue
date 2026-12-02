@@ -4,7 +4,7 @@
       eyebrow="Contact"
       title="Let’s start with"
       accent=" a conversation."
-      subtitle="Book a free 15-minute consultation, or leave your details and we’ll reach out."
+      subtitle="It begins with a free 15-minute voice call. Call us, or leave your details and we’ll reach out."
     />
 
     <section class="relative isolate overflow-hidden px-6 py-16 md:py-28">
@@ -16,9 +16,9 @@
         <!-- ============ Left: scheduler + details ============ -->
         <div>
           <SectionHeading
-            eyebrow="Book online"
-            title="Pick a time that"
-            accent=" suits you."
+            :eyebrow="booking.enabled ? 'Book online' : 'How it starts'"
+            :title="booking.enabled ? 'Pick a time that' : 'First, a free'"
+            :accent="booking.enabled ? ' suits you.' : ' voice call.'"
             align="left"
             spacing="mb-8"
             class="max-w-none"
@@ -58,10 +58,18 @@
                 {{ point }}
               </li>
             </ul>
+
+            <PillLink
+              v-if="!booking.enabled && contact.phone"
+              :href="phoneHref"
+              class="mt-6 w-full sm:w-auto"
+            >
+              Call {{ contact.phone }}
+            </PillLink>
           </div>
 
           <!-- Scheduler (see `booking` in src/data/site.js) -->
-          <div v-reveal="80">
+          <div v-if="booking.enabled" v-reveal="80">
             <BookingWidget />
           </div>
 
@@ -132,8 +140,8 @@
           />
 
           <p v-reveal class="mb-6 text-sm leading-relaxed text-ink-soft">
-            Not ready to book? Leave your details and we’ll follow up within one
-            business day.
+            Leave your details and we’ll follow up within one business day to
+            arrange your free call.
           </p>
 
           <!-- This form is not a secure channel for health information. -->
@@ -195,13 +203,16 @@
             <div>
               <label for="phone" :class="labelClass">
                 Phone number
-                <span class="font-normal text-ink-muted">(optional)</span>
+                <span v-if="!needsPhone" class="font-normal text-ink-muted"
+                  >(optional)</span
+                >
               </label>
               <input
                 id="phone"
                 v-model="form.phone"
                 type="tel"
                 name="phone"
+                :required="needsPhone"
                 autocomplete="tel"
                 placeholder="(555) 123-4567"
                 :class="fieldClass"
@@ -278,6 +289,11 @@
                 <a :href="`mailto:${contact.email}`" class="underline">{{
                   contact.email
                 }}</a
+                ><template v-if="contact.phone">
+                  or call
+                  <a :href="phoneHref" class="underline">{{
+                    contact.phone
+                  }}</a></template
                 >.
               </p>
             </Transition>
@@ -304,7 +320,7 @@
               <AppIcon name="mail" size="lg" />
             </span>
             <h3 class="font-display text-2xl font-medium text-ink">
-              Email us directly
+              {{ contact.phone ? "Email or call us" : "Email us directly" }}
             </h3>
             <p
               class="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-ink-soft"
@@ -315,6 +331,14 @@
             <PillLink :href="`mailto:${contact.email}`" class="mt-6" arrow>
               {{ contact.email }}
             </PillLink>
+            <p v-if="contact.phone" class="mt-4 text-sm text-ink-soft">
+              or call
+              <a
+                :href="phoneHref"
+                class="link-underline inline-block py-1.5 font-semibold text-sage-700"
+                >{{ contact.phone }}</a
+              >
+            </p>
           </div>
 
           <!-- Crisis notice -->
@@ -345,7 +369,9 @@ import PillLink from "../components/PillLink.vue";
 import SectionHeading from "../components/SectionHeading.vue";
 import {
   api,
+  booking,
   contact,
+  phoneHref,
   consult,
   practice,
   crisis,
@@ -361,12 +387,12 @@ const fieldClass =
 // Structured options only: this form deliberately has no free-text field, so
 // patients are not invited to disclose health information through it.
 const reasons = [
-  "Booking a new appointment",
+  "Booking my free 15-minute call",
   "Question about fees",
   "Existing patient: admin question",
   "Something else",
 ];
-const contactMethods = ["Email", "Phone call"];
+const contactMethods = ["Phone call", "Email"];
 const times = ["Any time", "Morning", "Afternoon", "Evening"];
 
 const details = computed(() => [
@@ -376,7 +402,16 @@ const details = computed(() => [
     value: contact.email,
     href: `mailto:${contact.email}`,
   },
-
+  ...(contact.phone
+    ? [
+        {
+          icon: "phone",
+          label: "Phone",
+          value: contact.phone,
+          href: phoneHref,
+        },
+      ]
+    : []),
   { icon: "clock", label: "Hours", value: contact.hours, href: "" },
   {
     icon: "monitor",
@@ -400,6 +435,13 @@ const emptyForm = () => ({
 });
 
 const form = ref(emptyForm());
+
+// The free consultation is a voice call, so we cannot arrange it without a number.
+const needsPhone = computed(
+  () =>
+    form.value.reason === reasons[0] ||
+    form.value.preferredContact === "Phone call",
+);
 
 const buttonLabel = computed(() => {
   if (status.value === "sending") return "Sending…";

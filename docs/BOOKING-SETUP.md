@@ -133,25 +133,21 @@ run it again. It tells you exactly what is wrong.
 
 Go to the **Settings** tab of the spreadsheet and edit the **Value** column:
 
-| Setting               | What to put                                      |
-| --------------------- | ------------------------------------------------ |
-| Practice Name         | `Bliss Mind`                                     |
-| Doctor Name           | `Dr. Jemimah Ukata, PMHNP`                       |
-| Doctor Email          | Where new-booking emails should go               |
-| Reply To              | The address patients reply to                    |
-| Meet Link             | Your video room link, or leave blank (see below) |
-| Days Ahead            | How far ahead people can book (default 60)       |
-| Minimum Notice Hours  | Stops last-minute bookings (default 12)          |
-| Max Per Day           | Safety cap (default 10)                          |
-| Max Per Email Per Day | Stops one person block-booking (default 2)       |
-| Consult Minutes       | Length of the consultation (default 15)          |
+| Setting               | What to put                                |
+| --------------------- | ------------------------------------------ |
+| Practice Name         | `Bliss Mind`                               |
+| Doctor Name           | `Dr. Jemimah Ukata, PMHNP`                 |
+| Doctor Email          | Where new-booking emails should go         |
+| Reply To              | The address patients reply to              |
+| Days Ahead            | How far ahead people can book (default 60) |
+| Minimum Notice Hours  | Stops last-minute bookings (default 12)    |
+| Max Per Day           | Safety cap (default 10)                    |
+| Max Per Email Per Day | Stops one person block-booking (default 2) |
+| Consult Minutes       | Length of the consultation (default 15)    |
 
-**About Meet Link:** if you leave it blank, the confirmation email says the
-video link will be sent before the appointment — you then send it manually. If
-you want it automatic, create one reusable Google Meet room
-(meet.google.com → **New meeting** → **Create a meeting for later**) and paste
-that link here. Be aware a reusable room is the same link for everyone, so
-admit people from the waiting screen rather than leaving it open.
+**The consultation is a voice call.** The confirmation email tells the patient
+they will be called at the number they entered. The new-booking email to
+Dr. Ukata includes that number, so there is no video link to set up.
 
 ---
 

@@ -133,10 +133,8 @@ Netlify and it builds itself — every push to `main` redeploys.
 Placeholders to replace — all marked `TODO` in `src/data/site.js`:
 
 - `site.url` — production domain (used for canonical + `og:url`)
-- `contact.phone` — empty on purpose (no practice line yet); set it and
-  phone links reappear across the site
-- `api.url` — the Apps Script `/exec` URL (powers the form, and booking)
-- `booking.enabled` — flip to true once availability is configured
+- `booking.enabled` — off by choice; session dates are set on the free call.
+  Flip to true to show the online calendar
 - `provider.qualifications` — further credentials as they are added
 
 Also outstanding:

@@ -1,12 +1,12 @@
 <template>
   <div v-if="pricing.visible">
-    <div class="mx-auto grid max-w-4xl gap-6 md:grid-cols-2 md:gap-8">
+    <div class="mx-auto grid max-w-md gap-6 lg:max-w-none lg:grid-cols-3">
       <div
         v-for="(plan, i) in pricing.plans"
         :key="plan.name"
         v-reveal="i * 100"
         :class="[
-          'relative flex flex-col rounded-3xl p-8 transition-all duration-500 hover:-translate-y-1.5 md:p-10',
+          'relative flex flex-col rounded-3xl p-8 transition-all duration-500 hover:-translate-y-1.5',
           plan.highlight
             ? 'bg-sage-900 text-linen shadow-lift'
             : 'border border-sage-200 bg-white/70 shadow-soft',

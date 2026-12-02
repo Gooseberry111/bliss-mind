@@ -63,7 +63,14 @@
                 {{ contact.email }}
               </a>
             </li>
-
+            <li v-if="contact.phone">
+              <a
+                :href="phoneHref"
+                class="link-underline inline-block py-2 transition-colors hover:text-white"
+              >
+                {{ contact.phone }}
+              </a>
+            </li>
             <li class="py-2 text-sage-300">{{ contact.hours }}</li>
             <li class="py-2 text-sage-300">
               {{ practice.modality }} · {{ practice.state }}, USA
@@ -120,6 +127,7 @@ import SiteLogo from "./SiteLogo.vue";
 import {
   site,
   contact,
+  phoneHref,
   navLinks,
   socials,
   provider,

@@ -141,6 +141,13 @@
             >
               {{ contact.email }}
             </a>
+            <a
+              v-if="contact.phone"
+              :href="phoneHref"
+              class="block py-1 text-ink-soft transition-colors hover:text-ink"
+            >
+              {{ contact.phone }}
+            </a>
           </div>
         </div>
       </div>
@@ -153,7 +160,7 @@ import { nextTick, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import PillLink from "./PillLink.vue";
 import SiteLogo from "./SiteLogo.vue";
-import { navLinks, contact } from "../data/site.js";
+import { navLinks, contact, phoneHref } from "../data/site.js";
 
 const route = useRoute();
 const menuOpen = ref(false);
